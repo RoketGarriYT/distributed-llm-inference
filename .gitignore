@@ -1,0 +1,14 @@
+build/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.gguf
+*.safetensors
+*.log
+tests/fixture.map
+tokenizer/
+terra-audit.txt

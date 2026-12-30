@@ -1,0 +1,36 @@
+[OK] Native cpu built
+[SCHEMA] 174/174 tensors mapped, 10 visits, context=128
+[NATIVE] graph loaded, weights=174 context=128 backend=CPU
+[PASS] context configuration 131072 and 262144 (tiny fixture; not a long-prompt inference test)
+[PASS] actual forward/sample, repeatable greedy stream, independent request state, prompt-dependent tokens
+[PASS] rejects unknown layout, invalid token, truncated GGUF and context overflow
+[PASS] reasoning separation, genuine tool JSON conversion, invalid tool rejection, partial marker streaming
+[HTTP] "GET /v1/models HTTP/1.1" 200 -
+[HTTP] "GET /v1/models HTTP/1.1" 401 -
+[GENERATION] {"prompt_tokens": 3, "completion_tokens": 8, "total_tokens": 11, "request_seconds": 0.011727896999985887, "ttft_seconds": 0.004161261999996668, "end_to_end_tps": 682.1342308863751, "native_prefill_seconds": 0.0021341, "native_decode_seconds": 0.00776191, "native_decode_tps": 1030.6741510787938, "finish_reason": "length"}
+[HTTP] "POST /v1/chat/completions HTTP/1.1" 200 -
+[HTTP] "POST /v1/chat/completions HTTP/1.1" 200 -
+[GENERATION] {"prompt_tokens": 3, "completion_tokens": 8, "total_tokens": 11, "request_seconds": 0.01574417900002345, "ttft_seconds": 0.003615672000023551, "end_to_end_tps": 508.1243042262213, "native_prefill_seconds": 0.00278689, "native_decode_seconds": 0.0110121, "native_decode_tps": 726.4736063057909, "finish_reason": "length"}
+[HTTP] "POST /v1/chat/completions HTTP/1.1" 400 -
+[HTTP] "POST /v1/chat/completions HTTP/1.1" 400 -
+[HTTP] "POST /v1/chat/completions HTTP/1.1" 400 -
+[HTTP] "GET /v1/models HTTP/1.1" 200 -
+[PASS] strict JSON request validation; server remains responsive
+[PASS] real HTTP /models, auth, generation, SSE, usage, context guard, persistent worker
+ALL NATIVE FIXTURE TESTS PASSED
+[PASS] Tool-call JSON normalization, ID-linked results, strict closed-tool parser and choice modes
+[PASS] Prefix reuse matches full recomputation; divergent prompt resets state
+[SCHEMA FIXTURE] 704 tensors, 17,466,116,736 payload bytes (sparse zeros; not real weights)
+[SCHEMA] 704/704 tensors mapped, 48 visits, context=131072
+[NATIVE] graph loaded, weights=704 context=131072 backend=CPU
+GRAPH VALIDATED (schema only; not numeric parity)
+[SCHEMA] 704/704 tensors mapped, 48 visits, context=262144
+[NATIVE] graph loaded, weights=704 context=262144 backend=CPU
+GRAPH VALIDATED (schema only; not numeric parity)
+[PASS] refused unknown_quant [FATAL] unsupported quantization type_id=99 for blk.6.ffn_down_exps.weight
+[PASS] refused bad_gate [FATAL] shape/type mismatch blk.0.attn_gate.weight (blk.0.attn_gate.weight) expected 2304 3072, actual 2304 24
+[PASS] refused bad_heads [FATAL] variable head geometry unsupported
+AUDITED SCHEMA TESTS PASSED (type ID 6 inferred; actual file remains untested)
+[PASS] 33 checks (cpu, devices=0,1)
+PASS: 48 visits, sigmoid expert routing, RMS, L2, FP16 exhaustive finite round trips, 128K/256K cache capacity (reduced test geometry), sliding ring, guarded rollback, relative attention + sink
+[PASS] CPU and host integration checks (CUDA device code not built)
